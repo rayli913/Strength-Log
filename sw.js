@@ -1,5 +1,5 @@
 // Strength log — offline support. Bump VERSION whenever any file changes.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'strength-log-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'oswald-600.woff2', 'inter-400.woff2', 'inter-500.woff2', 'inter-600.woff2'];

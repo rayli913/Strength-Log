@@ -198,7 +198,10 @@ const EX=[
  opts:[{k:'tb',l:'Trap bar',name:'Trap bar deadlift'},{k:'bb',l:'Barbell',name:'Deadlift',alt:'conventional',q:'conventional deadlift technique',cues:['Bar over mid-foot, shins close to the bar','Hips just high enough that the shins touch the bar','Push the floor away; the bar stays against your legs']},{k:'db',l:'Dumbbell',name:'Dumbbell deadlift',sw:'db',each:1,q:'dumbbell deadlift technique'}]},
 {id:'ohp',w:'B',sec:'Secondary',name:'Standing overhead press',tgt:'3 × 5–8',sets:3,ty:'wr',cues:['Glutes tight, ribs down — no back arch','Head back, then through once the weight passes','Lock out over mid-foot'],q:'overhead press technique',
  opts:[{k:'bb',l:'Barbell',name:'Standing overhead press'},{k:'db',l:'Dumbbell',name:'Standing dumbbell press',sw:'db',each:1,q:'standing dumbbell shoulder press technique'}]},
-{id:'pullup',w:'B',sec:'Superset 2a',name:'Pull-up',alt:'or lat pulldown',tgt:'3 × 6–10 · log added weight (0 = bodyweight)',sets:3,ty:'wr',cues:['Start from a dead hang','Drive your elbows down to your ribs, chest up','Add weight once you hit 3 × 10'],q:'pull up technique'},
+{id:'pullup',w:'B',sec:'Superset 2a',name:'Pull-up',tgt:'3 × 6–10',sets:3,ty:'wr',cues:['Start from a dead hang','Drive your elbows down to your ribs, chest up'],q:'pull up technique',
+ opts:[{k:'pu',l:'Pull-up',name:'Pull-up',u:'lb added',m:'reps',sets:4,tgt:'4–5 sets × 1–3 reps · stop 1 rep short of failure · then 2 slow negatives',cues:['Start from a dead hang; pull the shoulders down first','Drive your elbows down to your ribs, chest toward the bar','Negatives: jump or step to the top, lower over 3–5 s','Weight box: leave blank for bodyweight, or log added weight'],q:'pull up technique for beginners'},
+  {k:'ast',l:'Assisted',name:'Assisted pull-up',alt:'band or machine',u:'lb assist',m:'assist',pk:'pullup_ast',tgt:'3 × 6–8 · less assistance over time',cues:['Pick the least assistance that still allows 6–8 clean reps','Full hang at the bottom, chin over the bar at the top','Log the assistance — a lower number means stronger'],q:'band assisted pull up technique'},
+  {k:'lat',l:'Pulldown',name:'Lat pulldown',pk:'latpd',tgt:'3 × 8–12',cues:['Thighs locked under the pad, slight lean back','Pull the bar to your upper chest, elbows down and back','Control it up to a full stretch overhead'],q:'lat pulldown technique'}]},
 {id:'slrdl',w:'B',sec:'Superset 2b',name:'Single-leg RDL',tgt:'3 × 8 / side',sets:3,ty:'wr',cues:['Soft knee on the standing leg; hips square','Free heel reaches back as you tip forward','Stop at a deep hamstring stretch'],q:'single leg romanian deadlift technique',
  opts:[{k:'db',l:'Dumbbell',name:'Single-leg RDL'},{k:'bb',l:'Barbell',name:'Barbell single-leg RDL',sw:'plate',q:'barbell single leg rdl'}]},
 {id:'pallof',w:'B',sec:'Core',name:'Pallof press',tgt:'3 × 10 / side · 2 s hold',sets:3,ty:'wr',cues:['Stand side-on to the cable or band anchor','Press straight out from your chest and hold',"Don't let it twist you"],q:'pallof press technique'},
@@ -230,6 +233,8 @@ rotthrow:[{h:[62,21],n:['60,31 58,62','50,34 60,31 69,30','58,62 46,86 42,110 36
 tbdl:[{h:[77,51],n:['70,58 46,80','46,80 70,90 60,110 68,111','69,59 66,74 63,88'],e:[['trap',63,88]]},{h:[60,22],n:[ST,SL,'60,33 60,48 60,64'],e:[['trap',60,64]]}],
 ohp:[{h:[60,22],n:[ST,SL,'60,33 67,43 65,30'],e:[['plate',65,29,9]]},{h:[63,23],n:[ST,SL,'60,33 61,17 60,1'],e:[['plate',60,0,9]]}],
 pullup:[{h:[61,24],n:['60,33 60,66','60,66 62,88 54,102 51,107','60,33 61,17 60,2'],e:[['bar',30,90,2]]},{h:[66,-3],n:['61,11 60,44','60,44 62,66 54,80 51,85','61,11 70,20 60,2'],e:[['bar',30,90,2]]}],
+pullup_ast:[{h:[61,24],n:['60,33 60,66','60,66 62,88 54,102 51,107','60,33 61,17 60,2'],e:[['bar',30,90,2],['band',55,2,60,91],['band',66,2,63,91]]},{h:[66,-3],n:['61,11 60,44','60,44 62,66 54,80 51,85','61,11 70,20 60,2'],e:[['bar',30,90,2],['band',55,2,60,69],['band',66,2,63,69]]}],
+latpd:[{h:[59,39],n:['58,48 56,80','56,80 78,78 80,107 88,109','58,49 60,31 62,14'],e:[['bench',36,72,82],['ball',76,72,5],['cb',62,-10,62,14],['bar',44,80,14]]},{h:[51,39],n:['52,49 56,80','56,80 78,78 80,107 88,109','52,50 44,62 58,47'],e:[['bench',36,72,82],['ball',76,72,5],['cb',60,-10,60,47],['bar',40,78,47]]}],
 slrdl:[{h:[60,22],n:[ST,SL,'60,33 61,48 61,63'],f:['60,64 58,88 55,107 60,111'],e:[['db',61,66]]},{h:[95,57],n:['86,60 56,64','56,64 62,88 60,110 68,111','85,61 86,75 86,88'],f:['56,64 34,62 12,60 11,67'],e:[['db',86,91]]}],
 pallof:[{h:[60,22],n:[ST,SL,'60,33 55,46 66,46'],f:['60,64 57,88 54,110 62,111'],e:[['post',14,20,112],['band',16,46,66,46]]},{h:[60,22],n:[ST,SL,'60,33 75,40 90,42'],f:['60,64 57,88 54,110 62,111'],e:[['post',14,20,112],['band',16,46,90,42]]}],
 copen:[{h:[14,82],n:['24,86 56,78','56,78 76,72 96,67','24,86 36,80 50,77','24,86 24,108 34,110'],f:['56,78 76,82 92,84'],e:[['bench',80,114,70]]}],
@@ -251,6 +256,7 @@ case'bench':return`<rect x="${x}" y="${z}" width="${y-x}" height="5" rx="1.5" cl
 case'box':return`<rect x="${x}" y="${z}" width="${y-x}" height="${112-z}" rx="2" class="bx"/>`;
 case'bar':return`<line x1="${x}" y1="${z}" x2="${y}" y2="${z}" class="br"/>`;
 case'post':return`<line x1="${x}" y1="${y}" x2="${x}" y2="${z}" class="br"/><circle cx="${x+2}" cy="46" r="3" class="es"/>`;
+case'cb':return`<line x1="${x}" y1="${y}" x2="${z}" y2="${w}" class="cbl"/><circle cx="${x}" cy="${y}" r="3.5" class="es"/>`;
 case'band':return`<line x1="${x}" y1="${y}" x2="${z}" y2="${w}" class="bd"/>`;
 case'trap':return`<circle cx="${x}" cy="${y+12}" r="12" class="ef"/><circle cx="${x}" cy="${y+12}" r="2" class="es"/><rect x="${x-6}" y="${y-2}" width="12" height="4" rx="1" class="es"/>`;
 }return''}
@@ -267,7 +273,7 @@ function fig(x,k){
 const ex=id=>EX.find(x=>x.id===id);
 const optOf=(x,k)=>x.opts?(x.opts.find(o=>o.k===k)||x.opts[0]):null;
 function V(x,k){const o=optOf(x,k)||{};return{name:o.name||x.name,alt:o.alt!==undefined?o.alt:x.alt,cues:o.cues||x.cues,q:o.q||x.q,tgt:o.tgt||x.tgt,l:o.l||'',fr:o.pk?POSE[o.pk]:o.sw?swap(POSE[x.id],o.sw):POSE[x.id]}}
-function U(x,k){const u=UNITS[x.ty].slice();const o=optOf(x,k);if(o&&o.each&&u[0]==='lb')u[0]='lb each';return u}
+function U(x,k){const u=UNITS[x.ty].slice();const o=optOf(x,k);if(o&&u[0]==='lb'){if(o.u)u[0]=o.u;else if(o.each)u[0]='lb each'}return u}
 const eqOf=(s,x)=>x.opts?((s.q&&x.opts.some(o=>o.k===s.q[x.id]))?s.q[x.id]:x.opts[0].k):null;
 
 const blank=()=>({e:{},n:'',q:{},bw:'',id:null});
@@ -299,7 +305,7 @@ function fmt(ty,r){const[a,b]=r;
  if(ty==='r')return a?`${a}`:'';
  if(ty==='t')return a?`${a} s`:'';
  return[a&&a+' lb',b&&b+(ty==='wd'?' m':' s')].filter(Boolean).join(' · ')}
-function rowsOf(x){const d=st.draft[x.w].e;if(!Array.isArray(d[x.id])||!d[x.id].length)d[x.id]=Array.from({length:x.sets},()=>['','']);return d[x.id]}
+function rowsOf(x){const d=st.draft[x.w].e;if(!Array.isArray(d[x.id])||!d[x.id].length){const o=optOf(x,curEq(x));d[x.id]=Array.from({length:(o&&o.sets)||x.sets},()=>['',''])}return d[x.id]}
 
 function setsHTML(x){const k=curEq(x),u=U(x,k),rs=rowsOf(x),L=lastOf(x,k),ph=L?L.e[x.id]:[];
  return`<div class="sr sh"><span>Set</span>${u.map(l=>`<span>${l}</span>`).join('')}<span></span></div>`+
@@ -327,6 +333,7 @@ function wkHTML(w){const ed=st.editing[w],es=ed&&st.S.find(s=>s.id===ed),lb=last
  <li>Dumbbells: log the weight of one dumbbell ("lb each").</li>
  <li>First 2 weeks: leave 3 reps in the tank. Never grind to failure.</li>
  <li>Deload every 5th–6th week, or after 2 sessions in a row going backward: about half the sets, same weights.</li>
+ <li>Pull-ups, until you can do 3 × 5 at bodyweight: alternate B sessions between Pull-up (practice sets plus slow negatives) and Pulldown or Assisted (volume work). Re-test your bodyweight max every 3–4 weeks.</li>
  <li>Short on sleep or time: prep, main lift × 3 sets, secondary × 2 sets, one carry. Hold weights; don't chase PRs.</li></ul></details>
  </section>
  <div class="cards">${EX.filter(x=>x.w===w).map(card).join('')}</div>
@@ -394,16 +401,23 @@ function strHTML(){const D=strength(),P=D.pts,L=P[P.length-1];
  <li>Log bodyweight every week or two; the score uses the most recent weigh-in on or before each session.</li></ul></details></div>`;
  return h}
 
+function metricBest(m,rs){
+ if(m==='reps'){let b=null;for(const r of rs){const n=parseFloat(r[1]),w=parseFloat(r[0])||0;if(!(n>0))continue;if(!b||n>b.n||(n===b.n&&w>b.w))b={n,w}}
+  return b?{v:b.n+b.w/1000,lab:b.n+' reps',sub:b.w>0?'+'+b.w+' lb':'bodyweight'}:null}
+ if(m==='assist'){let b=null;for(const r of rs){const a=parseFloat(r[0]),n=parseFloat(r[1]);if(!(a>=0)||!(n>0))continue;if(!b||a<b.a||(a===b.a&&n>b.n))b={a,n}}
+  return b?{v:b.a,lab:b.a+' lb',sub:'× '+b.n}:null}
+ const b=bestSet(rs);return b?{v:b.v,lab:String(Math.round(b.v)),sub:b.r[0]+'×'+b.r[1]}:null}
 function histHTML(){const S=sorted();
  const wk=S.filter(s=>days(s.date,today())<7).length,mo=S.filter(s=>days(s.date,today())<30).length;
  let h=`<div class="hist"><div class="stats"><div><b>${S.length}</b><span>sessions logged</span></div><div><b>${wk}</b><span>last 7 days</span></div><div><b>${mo}</b><span>last 30 days</span></div></div>`;
- h+=`<h2>Lift trends</h2><p class="empty">Estimated 1-rep max from your best set each session. Dumbbell values are per dumbbell.</p>`;
+ h+=`<h2>Lift trends</h2><p class="empty">Estimated 1-rep max from your best set each session (pull-ups: most reps; assisted: least assistance). Dumbbell values are per dumbbell.</p>`;
  let any=false;
  for(const x of EX.filter(x=>x.opts)){for(const o of x.opts){const pts=[];
-  for(const s of [...S].reverse()){if(!s.e[x.id]||eqOf(s,x)!==o.k)continue;const b=bestSet(s.e[x.id]);if(b)pts.push({d:s.date,...b})}
+  for(const s of [...S].reverse()){if(!s.e[x.id]||eqOf(s,x)!==o.k)continue;const b=metricBest(o.m,s.e[x.id]);if(b)pts.push({d:s.date,...b})}
   if(!pts.length)continue;any=true;
-  const last=pts.slice(-8),mx=Math.max(...last.map(p=>p.v)),mn=Math.min(...last.map(p=>p.v));
-  h+=`<p class="lift">${esc(o.name||x.name)} <span class="alt">${o.l}</span></p>`+last.map(p=>`<div class="pr"><span>${esc(fds(p.d))}</span><span class="pb"><i style="width:${(last.length>1&&mx>mn?40+60*(p.v-mn)/(mx-mn):100).toFixed(0)}%;background:var(--${x.w})"></i></span><span class="pv">${Math.round(p.v)} <small>${esc(p.r[0])}×${esc(p.r[1])}</small></span></div>`).join('')}}
+  const last=pts.slice(-8),mx=Math.max(...last.map(p=>p.v)),mn=Math.min(...last.map(p=>p.v)),inv=o.m==='assist';
+  const wid=v=>last.length>1&&mx>mn?40+60*((inv?mx-v:v-mn)/(mx-mn)):100;
+  h+=`<p class="lift">${esc(o.name||x.name)} <span class="alt">${o.l}${o.m==='reps'?' · best set (reps)':o.m==='assist'?' · least assistance (lower is better)':''}</span></p>`+last.map(p=>`<div class="pr"><span>${esc(fds(p.d))}</span><span class="pb"><i style="width:${wid(p.v).toFixed(0)}%;background:var(--${x.w})"></i></span><span class="pv">${esc(p.lab)} <small>${esc(p.sub)}</small></span></div>`).join('')}}
  if(!any)h+=`<p class="empty">No weighted sets logged yet.</p>`;
  h+=`<h2>Backup</h2><p class="empty">Your log lives only on this phone. Save a backup to Files (iCloud Drive) every week or two; restoring merges it back in.${lastBackup()?' Last backup: '+esc(fdy(lastBackup()))+'.':''}</p>
  <div class="acts"><button class="btn" id="backup">Back up now</button><label class="btn" style="display:inline-flex;align-items:center">Restore from file<input type="file" id="restore" accept=".json,.csv,application/json,text/csv" hidden></label></div>`;
@@ -538,6 +552,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 .fig .bn{fill:var(--mute)}.fig .bl{stroke:var(--mute);stroke-width:2.5}
 .fig .bx{fill:var(--soft);stroke:var(--ink);stroke-width:1.5}
 .fig .br{stroke:var(--ink);stroke-width:3.5;stroke-linecap:round}
+.fig .cbl{stroke:var(--ink);stroke-width:1.6}
 .fig .bd{stroke:var(--acc);stroke-width:2.5;stroke-dasharray:4 3}
 .fig .gd{stroke:var(--line);stroke-width:2}
 .fig .ar{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
